@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta e-Learning Resources × theDynamo</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ee;
+    --cream: #ede9e3;
+    --accent: #c8a96e;
+    --accent-dark: #a07840;
+    --text: #1a1a1a;
+    --muted: #6b6560;
+    --border: #d4cfc8;
+    --success: #2d6a4f;
+    --danger: #9b2226;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ─── COVER ─── */
+  .cover {
+    min-height: 100vh;
+    background:
+      linear-gradient(160deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.88) 45%, rgba(10,10,10,0.98) 100%),
+      linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 70%, #1a1a2e 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px 12.5%;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(200,169,110,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(24,119,242,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+  }
+
+  .logo-dynamo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .cover-date {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .cover-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 0 40px;
+    position: relative;
+  }
+
+  .cover-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .cover-tag::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .cover-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(52px, 8vw, 90px);
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .cover-title span {
+    color: var(--accent);
+  }
+
+  .cover-subtitle {
+    font-family: 'Syne', sans-serif;
+    font-weight: 400;
+    font-size: clamp(18px, 3vw, 28px);
+    color: rgba(245,242,238,0.5);
+    margin-top: 16px;
+    max-width: 600px;
+    line-height: 1.4;
+  }
+
+  .cover-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 32px;
+    position: relative;
+  }
+
+  .cover-for {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .cover-for strong {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: 4px;
+  }
+
+  .cover-by {
+    text-align: right;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .cover-by strong {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: 4px;
+  }
+
+  /* ─── INDEX ─── */
+  .index-page {
+    min-height: 100vh;
+    padding: 80px 12.5%;
+    background: var(--cream);
+    page-break-after: always;
+  }
+
+  .index-header {
+    margin-bottom: 60px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .page-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--black);
+  }
+
+  .index-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .index-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .index-item:nth-child(odd) {
+    padding-right: 40px;
+    border-right: 1px solid var(--border);
+  }
+
+  .index-item:nth-child(even) {
+    padding-left: 40px;
+  }
+
+  .index-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--accent);
+    min-width: 28px;
+    padding-top: 2px;
+  }
+
+  .index-text strong {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--black);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .index-text span {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ─── SECTIONS ─── */
+  .section {
+    padding: 80px 12.5%;
+    page-break-after: always;
+  }
+
+  .section:nth-child(odd) {
+    background: var(--white);
+  }
+
+  .section:nth-child(even) {
+    background: var(--cream);
+  }
+
+  .section-dark {
+    background: #111110 !important;
+    color: var(--white);
+  }
+
+  .section-medium {
+    background: #1c1a18 !important;
+    color: var(--white);
+  }
+
+  .section-etapa1 {
+    background: var(--white) !important;
+    border-top: 3px solid var(--accent);
+  }
+
+  .section-etapa2 {
+    background: #1c1a18 !important;
+    color: var(--white);
+    border-top: 3px solid rgba(200,169,110,0.5);
+  }
+
+  .section-medium .page-title { color: var(--white); }
+  .section-medium .section-label { color: var(--accent); }
+  .section-medium p { color: rgba(245,242,238,0.85); }
+  .section-medium .sol-content h4 { color: var(--white); }
+  .section-medium .sol-content p { color: rgba(245,242,238,0.65); }
+  .section-medium .sol-num { background: rgba(200,169,110,0.15); }
+  .section-medium .solution-flow { border-color: rgba(255,255,255,0.1); }
+  .section-medium .sol-num,
+  .section-medium .sol-content,
+  .section-medium .sol-tag { border-color: rgba(255,255,255,0.08); }
+  .section-medium .highlight-box { background: rgba(200,169,110,0.08); border-color: rgba(200,169,110,0.2); border-left-color: var(--accent); }
+  .section-medium .highlight-box p { color: rgba(245,242,238,0.85); }
+
+  .section-dark .page-title { color: var(--white); }
+  .section-dark .section-label { color: var(--accent); }
+  .section-dark p { color: rgba(245,242,238,0.8); }
+
+  .section-etapa2 .page-title { color: var(--white); }
+  .section-etapa2 .section-label { color: var(--accent); }
+  .section-etapa2 p { color: rgba(245,242,238,0.85); }
+  .section-etapa2 .sol-content h4 { color: var(--white); }
+  .section-etapa2 .sol-content p { color: rgba(245,242,238,0.65); }
+  .section-etapa2 .sol-num { background: rgba(200,169,110,0.15); }
+  .section-etapa2 .solution-flow { border-color: rgba(255,255,255,0.1); }
+  .section-etapa2 .sol-num,
+  .section-etapa2 .sol-content,
+  .section-etapa2 .sol-tag { border-color: rgba(255,255,255,0.08); }
+  .section-etapa2 .highlight-box { background: rgba(200,169,110,0.08); border-color: rgba(200,169,110,0.2); border-left-color: var(--accent); }
+  .section-etapa2 .highlight-box p { color: rgba(245,242,238,0.85); }
+
+  .section-header {
+    margin-bottom: 48px;
+    max-width: 700px;
+  }
+
+  p {
+    color: var(--text);
+    margin-bottom: 16px;
+    max-width: 720px;
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  /* ─── ETAPA BADGE ─── */
+  .etapa-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 32px;
+    padding: 8px 16px;
+    border-radius: 2px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .etapa-banner.etapa1 {
+    background: rgba(200,169,110,0.12);
+    border: 1px solid rgba(200,169,110,0.35);
+    color: var(--accent-dark);
+  }
+
+  .etapa-banner.etapa2 {
+    background: rgba(200,169,110,0.12);
+    border: 1px solid rgba(200,169,110,0.35);
+    color: var(--accent);
+  }
+
+  .etapa-banner::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* ─── CARDS ─── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 28px;
+  }
+
+  .section-dark .card {
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.1);
+  }
+
+  .card-icon {
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: var(--black);
+  }
+
+  .section-dark .card h3 { color: var(--white); }
+
+  .card p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+    max-width: 100%;
+  }
+
+  .section-dark .card p { color: rgba(245,242,238,0.6); }
+
+  /* ─── PROBLEM ─── */
+  .problem-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 40px;
+    border: 1px solid var(--border);
+  }
+
+  .problem-item {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .problem-item:last-child { border-bottom: none; }
+
+  .problem-num {
+    background: var(--black);
+    color: var(--accent);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 0;
+    border-right: 1px solid var(--border);
+  }
+
+  .problem-content {
+    padding: 24px 28px;
+  }
+
+  .problem-content h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: var(--black);
+  }
+
+  .problem-content p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* ─── BLACK BOX ─── */
+  .blackbox {
+    background: var(--black);
+    border-radius: 2px;
+    padding: 48px;
+    margin-top: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .blackbox::before {
+    content: '';
+    position: absolute;
+    bottom: -100px; right: -100px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(200,169,110,0.1) 0%, transparent 70%);
+  }
+
+  .flow-steps {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 32px 0;
+    flex-wrap: wrap;
+  }
+
+  .flow-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    min-width: 100px;
+  }
+
+  .flow-step-box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 2px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: rgba(245,242,238,0.8);
+    width: 100%;
+    font-weight: 500;
+  }
+
+  .flow-step-box.highlight {
+    background: rgba(200,169,110,0.15);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .flow-step-box.dead {
+    background: rgba(155,34,38,0.2);
+    border-color: rgba(155,34,38,0.5);
+    color: #e07070;
+  }
+
+  .flow-arrow {
+    color: rgba(255,255,255,0.3);
+    font-size: 18px;
+    padding: 0 8px;
+    flex: 0;
+  }
+
+  .flow-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  .blackbox-insight {
+    background: rgba(200,169,110,0.1);
+    border: 1px solid rgba(200,169,110,0.3);
+    border-radius: 2px;
+    padding: 20px 24px;
+    margin-top: 24px;
+  }
+
+  .blackbox-insight p {
+    color: rgba(245,242,238,0.85);
+    font-size: 14px;
+    margin: 0;
+    max-width: 100%;
+  }
+
+  .blackbox-insight strong {
+    color: var(--accent);
+  }
+
+  /* ─── RENTABILIDAD ─── */
+  .roi-simple {
+    background: var(--black);
+    color: var(--white);
+    border-radius: 2px;
+    padding: 48px;
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .roi-big {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 80px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .roi-label {
+    font-size: 18px;
+    color: rgba(245,242,238,0.7);
+    line-height: 1.4;
+  }
+
+  .roi-detail {
+    border-left: 1px solid rgba(255,255,255,0.1);
+    padding-left: 48px;
+  }
+
+  .roi-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 14px;
+    color: rgba(245,242,238,0.7);
+  }
+
+  .roi-line:last-child { border-bottom: none; }
+  .roi-line strong { color: var(--white); font-weight: 500; }
+  .roi-line .amount { color: var(--accent); font-family: 'Syne', sans-serif; font-weight: 700; }
+
+  .scenarios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .scenario {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .scenario-header {
+    padding: 16px 20px;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .scenario.optimista .scenario-header { background: var(--black); }
+  .scenario.optimista .scenario-title { color: var(--accent); }
+  .scenario.optimista .scenario-tag { color: rgba(245,242,238,0.5); }
+
+  .scenario-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--black);
+    text-transform: capitalize;
+  }
+
+  .scenario-tag {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .scenario-body {
+    padding: 20px;
+  }
+
+  .scenario-metric {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .scenario-metric:last-child { border-bottom: none; }
+  .scenario-metric strong { color: var(--text); font-weight: 500; }
+
+  .scenario-roas {
+    text-align: center;
+    padding: 16px;
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+  }
+
+  .scenario.optimista .scenario-roas { background: rgba(200,169,110,0.15); border-color: rgba(200,169,110,0.3); }
+
+  .roas-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    color: var(--black);
+  }
+
+  .scenario.optimista .roas-num { color: var(--accent); }
+  .roas-label { font-size: 12px; color: var(--muted); }
+
+  /* ─── SOLUTION FLOW ─── */
+  .solution-flow {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    border: 1px solid var(--border);
+  }
+
+  .sol-step {
+    display: contents;
+  }
+
+  .sol-num,
+  .sol-content,
+  .sol-tag {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sol-step:last-child > .sol-num,
+  .sol-step:last-child > .sol-content,
+  .sol-step:last-child > .sol-tag {
+    border-bottom: none;
+  }
+
+  .sol-num {
+    background: var(--black);
+    color: var(--accent);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--border);
+  }
+
+  .sol-content {
+    padding: 20px 24px;
+  }
+
+  .sol-content h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--black);
+    margin-bottom: 4px;
+  }
+
+  .sol-content p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .sol-tag {
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border-left: 1px solid var(--border);
+  }
+
+  .sol-badge {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .badge-auto { background: rgba(45,106,79,0.12); color: var(--success); }
+  .badge-sheet { background: rgba(200,169,110,0.15); color: var(--accent-dark); }
+  .badge-meta { background: rgba(24,119,242,0.1); color: #1877f2; }
+  .badge-make { background: rgba(45,106,79,0.12); color: var(--success); }
+  .badge-sgtm { background: rgba(155,34,38,0.1); color: #c0504d; }
+
+  /* ─── STACK ─── */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .stack-item {
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 2px;
+    padding: 28px;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .stack-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .stack-role {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,242,238,0.4);
+    margin-bottom: 16px;
+  }
+
+  .stack-desc {
+    font-size: 14px;
+    color: rgba(245,242,238,0.7);
+    margin: 0 !important;
+  }
+
+  .stack-cost {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    background: rgba(200,169,110,0.12);
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  /* ─── CAMPAIGN TYPES ─── */
+  .camp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .camp-item {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .camp-header {
+    padding: 16px 20px;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .camp-icon { font-size: 20px; }
+
+  .camp-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--black);
+  }
+
+  .camp-body {
+    padding: 20px;
+  }
+
+  .camp-body p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+    max-width: 100%;
+  }
+
+  .camp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .camp-tag {
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+  }
+
+  .timeline-item {
+    display: contents;
+  }
+
+  .timeline-month {
+    background: var(--black);
+    color: var(--accent);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .timeline-content {
+    padding: 24px 28px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .timeline-content h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--black);
+    margin-bottom: 10px;
+  }
+
+  .timeline-tasks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .task-tag {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  /* ─── METRICS ─── */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .metric-card {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .metric-icon { font-size: 24px; margin-bottom: 12px; }
+  .metric-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--black);
+    margin-bottom: 6px;
+  }
+  .metric-desc { font-size: 13px; color: var(--muted); }
+
+  /* ─── ROADMAP ─── */
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .roadmap-item {
+    padding: 24px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 2px;
+  }
+
+  .roadmap-icon { font-size: 20px; margin-bottom: 12px; }
+  .roadmap-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .roadmap-desc { font-size: 13px; color: rgba(245,242,238,0.5); }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    min-height: 60vh;
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,169,110,0.08) 0%, transparent 70%);
+  }
+
+  .cta-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(28px, 5vw, 52px);
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+    position: relative;
+  }
+
+  .cta-title span { color: var(--accent); }
+
+  .cta-sub {
+    font-size: 18px;
+    color: rgba(245,242,238,0.6);
+    max-width: 520px;
+    margin-bottom: 48px;
+    position: relative;
+  }
+
+  .cta-items {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+  }
+
+  .cta-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: rgba(245,242,238,0.7);
+  }
+
+  .cta-item::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .cta-contact {
+    position: relative;
+    margin-top: 48px;
+    padding-top: 48px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+
+  .cta-contact-item {
+    text-align: center;
+  }
+
+  .cta-contact-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,242,238,0.3);
+    margin-bottom: 6px;
+  }
+
+  .cta-contact-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--accent);
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+    margin: 24px 0;
+  }
+
+  .highlight-box {
+    background: rgba(200,169,110,0.08);
+    border: 1px solid rgba(200,169,110,0.25);
+    border-left: 3px solid var(--accent);
+    border-radius: 2px;
+    padding: 20px 24px;
+    margin: 24px 0;
+  }
+
+  .highlight-box p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  .section-dark .highlight-box p { color: rgba(245,242,238,0.85); }
+
+  /* ─── PRINT ─── */
+  @media print {
+    .cover, .index-page, .section, .cta-section {
+      page-break-after: always;
+    }
+    body { font-size: 13px; }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .cover { padding: 32px 20px; }
+    .cover-main { padding: 48px 0 32px; }
+    .cover-bottom { flex-direction: column; gap: 24px; align-items: flex-start; }
+    .cover-by { text-align: left; }
+
+    .index-page { padding: 48px 20px; }
+    .index-grid { grid-template-columns: 1fr; }
+    .index-item:nth-child(odd) { padding-right: 0; border-right: none; }
+    .index-item:nth-child(even) { padding-left: 0; }
+
+    .section { padding: 48px 20px; }
+
+    .cards { grid-template-columns: 1fr; }
+
+    .problem-item { grid-template-columns: 40px 1fr; }
+
+    .blackbox { padding: 28px 20px; }
+    .flow-steps {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .flow-step { flex: none; }
+    .flow-arrow { transform: rotate(90deg); text-align: center; }
+
+    .roi-simple {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 28px 24px;
+    }
+    .roi-detail { border-left: none; padding-left: 0; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; }
+    .roi-big { font-size: 56px; }
+
+    .scenarios { grid-template-columns: 1fr; }
+
+    .solution-flow { border-radius: 0; display: flex; flex-direction: column; }
+    .sol-step { display: grid; grid-template-columns: 44px 1fr; border-bottom: 1px solid var(--border); }
+    .sol-step:last-child { border-bottom: none; }
+    .sol-num, .sol-content, .sol-tag { border-bottom: none; }
+    .sol-tag { display: none; }
+
+    .stack-grid { grid-template-columns: 1fr; }
+
+    .camp-grid { grid-template-columns: 1fr; }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      border: none;
+    }
+    .timeline-item {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-bottom: none;
+    }
+    .timeline-item:last-child { border-bottom: 1px solid var(--border); }
+    .timeline-month {
+      width: 100%;
+      padding: 16px 24px;
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      border-right: none;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      white-space: normal;
+    }
+    .timeline-content { padding: 20px; }
+
+    .metrics-grid { grid-template-columns: 1fr 1fr; }
+
+    .roadmap-grid { grid-template-columns: 1fr; }
+
+    .cta-section { padding: 60px 24px; }
+    .cta-contact { flex-direction: column; gap: 28px; }
+    .cta-items { flex-direction: column; gap: 16px; align-items: flex-start; }
+
+    .section-label { font-size: 10px; }
+
+    .index-header { margin-bottom: 36px; }
+  }
+
+  @media (max-width: 480px) {
+    .cover { padding: 24px 20px; }
+    .section { padding: 40px 20px; }
+    .index-page { padding: 40px 20px; }
+    .cta-section { padding: 48px 20px; }
+    .metrics-grid { grid-template-columns: 1fr; }
+    .blackbox { padding: 24px 16px; }
+    .roi-simple { padding: 24px 20px; }
+    .scenarios { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     PORTADA
+══════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="logo-dynamo">theDynamo</div>
+    <div class="cover-date">Abril 2026</div>
+  </div>
+
+  <div class="cover-main">
+    <div class="cover-tag">Propuesta de Servicios</div>
+    <div class="cover-title">Alumnos<br>que <span>pagan.</span></div>
+    <div class="cover-subtitle">Growth marketing basado en datos para hacer crecer e-Learning Resources</div>
+  </div>
+
+  <div class="cover-bottom">
+    <div class="cover-for">
+      Preparado para
+      <strong>e-Learning Resources</strong>
+    </div>
+    <div class="cover-by">
+      Por
+      <strong>theDynamo</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ÍNDICE
+══════════════════════════════════════ -->
+<div class="index-page">
+  <div class="index-header">
+    <div class="section-label">Contenido</div>
+    <h1 class="page-title">Índice</h1>
+  </div>
+
+  <div class="index-grid">
+    <div class="index-item">
+      <div class="index-num">01</div>
+      <div class="index-text">
+        <strong>Quiénes somos</strong>
+        <span>theDynamo — growth marketing basado en datos</span>
+      </div>
+    </div>
+    <div class="index-item">
+      <div class="index-num">02</div>
+      <div class="index-text">
+        <strong>e-Learning Resources hoy</strong>
+        <span>El negocio, el catálogo y cómo funcionan hoy</span>
+      </div>
+    </div>
+    <div class="index-item">
+      <div class="index-num">03</div>
+      <div class="index-text">
+        <strong>El problema</strong>
+        <span>Sin conversión digital, sin atribución, sin datos</span>
+      </div>
+    </div>
+    <div class="index-item">
+      <div class="index-num">04</div>
+      <div class="index-text">
+        <strong>La caja negra del email y el teléfono</strong>
+        <span>Por qué Meta optimiza por curiosos y no por inscriptos</span>
+      </div>
+    </div>
+    <div class="index-item">
+      <div class="index-num">05</div>
+      <div class="index-text">
+        <strong>Lo que podemos hacer hoy — Etapa 1</strong>
+        <span>Arranque inmediato con lookalike de alumnos reales</span>
+      </div>
+    </div>
+    <div class="index-item">
+      <div class="index-num">06</div>
+      <div class="index-text">
+        <strong>Lo que deberíamos construir — Etapa 2</strong>
+        <span>Infraestructura completa con CAPI y atribución real</span>
+      </div>
+    </div>
+    <div class="index-item">
+      <div class="index-num">07</div>
+      <div class="index-text">
+        <strong>El stack tecnológico</strong>
+        <span>Google Sheets → Make → sGTM → Meta CAPI</span>
+      </div>
+    </div>
+    <div class="index-item">
+      <div class="index-num">08</div>
+      <div class="index-text">
+        <strong>El flujo completo</strong>
+        <span>De la inscripción al aprendizaje del algoritmo</span>
+      </div>
+    </div>
+    <div class="index-item">
+      <div class="index-num">09</div>
+      <div class="index-text">
+        <strong>Las campañas</strong>
+        <span>Advantage+, lookalike, retargeting y escala por categoría</span>
+      </div>
+    </div>
+    <div class="index-item">
+      <div class="index-num">10</div>
+      <div class="index-text">
+        <strong>Primeros 90 días</strong>
+        <span>El plan de acción mes a mes</span>
+      </div>
+    </div>
+    <div class="index-item">
+      <div class="index-num">11</div>
+      <div class="index-text">
+        <strong>Métricas que reportamos</strong>
+        <span>Inscripciones reales, CPA real, ROAS real</span>
+      </div>
+    </div>
+    <div class="index-item">
+      <div class="index-num">12</div>
+      <div class="index-text">
+        <strong>Hoja de ruta futura</strong>
+        <span>SEO, Google Ads, email marketing, automatización</span>
+      </div>
+    </div>
+    <div class="index-item">
+      <div class="index-num">13</div>
+      <div class="index-text">
+        <strong>El próximo paso</strong>
+        <span>Qué necesitamos para arrancar</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     01 — QUIÉNES SOMOS
+══════════════════════════════════════ -->
+<div class="section section-dark">
+  <div class="section-header">
+    <div class="section-label">01</div>
+    <h2 class="page-title">Quiénes<br>somos</h2>
+  </div>
+
+  <p>Somos <strong style="color:var(--accent)">theDynamo</strong>, un equipo de especialistas en growth marketing con foco en performance y datos. No somos una agencia que ejecuta campañas y te manda un reporte lleno de métricas de vanidad al fin de mes.</p>
+
+  <p>Somos el equipo que primero entiende tu negocio — cuánto vale una inscripción, cuánto podés invertir, cuántas matrículas necesitás cerrar para que el número cierre. Calculamos el retorno antes de invertir un peso, y medimos cada resultado para optimizar en tiempo real.</p>
+
+  <div class="highlight-box">
+    <p>Nuestra diferencia es simple: <strong>sabemos que una inversión en marketing solo tiene sentido si el CPA (costo por inscripto) es menor al ticket promedio del curso</strong>. Y sabemos que un alumno que ya confía en tu plataforma tiene altísima probabilidad de volver a comprar.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3>Decisiones basadas en datos</h3>
+      <p>Cada decisión que tomamos — qué campaña escalar, qué audiencia pausar, qué categoría de curso priorizar — está respaldada por datos reales del negocio.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔁</div>
+      <h3>Loop cerrado de atribución</h3>
+      <p>Conectamos la inversión publicitaria con los resultados reales: alumnos inscriptos, pagos confirmados y diplomaturas completadas.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📈</div>
+      <h3>Crecimiento escalonado</h3>
+      <p>Empezamos con lo que ya tienen — la base de alumnos actuales. Medimos, aprendemos, y escalamos lo que funciona sin quemar presupuesto en hipótesis sin validar.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤝</div>
+      <h3>Socios, no proveedores</h3>
+      <p>Cuando les va bien a ustedes, nos va bien a nosotros. Trabajamos como si la plataforma fuera nuestra.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     02 — e-LEARNING RESOURCES HOY
+══════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-label">02</div>
+    <h2 class="page-title">e-Learning Resources<br>hoy</h2>
+  </div>
+
+  <p>e-Learning Resources es una plataforma argentina de cursos digitales con un catálogo consolidado, base de alumnos activa y un modelo de negocio que funciona. El problema no es el producto — es que el canal de adquisición opera con una mano atada atrás.</p>
+
+  <div class="divider"></div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">📚</div>
+      <h3>Catálogo robusto</h3>
+      <p>6 categorías de cursos con 10 a 15 cursos por categoría, más 12 diplomaturas. Un portfolio con profundidad real que cubre desde el alumno que quiere iniciarse hasta el que busca una certificación formal.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💰</div>
+      <h3>Ticket promedio ARS 50.000</h3>
+      <p>Un ticket saludable que, con el sistema correcto, permite campañas rentables incluso con CPAs relativamente altos. El margen existe — solo hay que capturarlo con inteligencia.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📞</div>
+      <h3>Inscripciones por teléfono y email</h3>
+      <p>Hoy cada inscripción pasa por un asesor que toma el dato por teléfono o email y lo registra manualmente en un Google Sheet. El proceso funciona, pero es completamente invisible para cualquier plataforma de publicidad.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌐</div>
+      <h3>Web como catálogo, no como canal</h3>
+      <p>El sitio elearningresources.com.ar funciona como vitrina de los cursos disponibles, pero no convierte. No hay formulario de inscripción, no hay checkout, no hay ningún evento de conversión medible.</p>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top: 32px;">
+    <p><strong>El activo más importante que tienen:</strong> una base de alumnos reales que ya compraron y cursaron. Esa lista es el punto de partida más poderoso que una plataforma digital puede tener para escalar con Meta Ads. La mayoría de sus competidores no lo tiene.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     03 — EL PROBLEMA
+══════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-label">03</div>
+    <h2 class="page-title">El problema<br>hoy</h2>
+  </div>
+
+  <p>e-Learning Resources tiene producto, catálogo y trayectoria. El problema es estructural: no existe ningún puente entre las acciones de marketing y las inscripciones reales. Esto hace que cualquier inversión en publicidad sea, en el mejor caso, una apuesta a ciegas.</p>
+
+  <div class="problem-list">
+    <div class="problem-item">
+      <div class="problem-num">01</div>
+      <div class="problem-content">
+        <h3>Sin conversión digital — la web es solo un catálogo</h3>
+        <p>El sitio muestra los cursos pero no permite inscribirse. Un usuario interesado que llega desde un anuncio solo puede mirar el catálogo — no puede concretar la compra. La tasa de conversión de visita a inscripción es prácticamente cero porque el proceso de inscripción vive fuera de lo digital.</p>
+      </div>
+    </div>
+    <div class="problem-item">
+      <div class="problem-num">02</div>
+      <div class="problem-content">
+        <h3>El Google Sheet no habla con Meta — atribución cero</h3>
+        <p>Las inscripciones se registran en un Google Sheet, pero ese Sheet es un documento cerrado que ninguna plataforma publicitaria puede leer. Meta no sabe que ese alumno se inscribió. Google Ads no sabe que ese click derivó en una venta. No hay forma de medir qué anuncio genera inscripciones reales.</p>
+      </div>
+    </div>
+    <div class="problem-item">
+      <div class="problem-num">03</div>
+      <div class="problem-content">
+        <h3>Meta optimiza por clics, no por alumnos</h3>
+        <p>Si lanzan campañas hoy tal como están, Meta va a optimizar por lo único que puede medir: clics o visitas a la web. El algoritmo aprende a encontrar personas que hacen click en el anuncio, no personas que luego llaman, se inscriben y pagan. El presupuesto se gasta en el perfil equivocado.</p>
+      </div>
+    </div>
+    <div class="problem-item">
+      <div class="problem-num">04</div>
+      <div class="problem-content">
+        <h3>Crecimiento limitado por la capacidad del equipo de ventas</h3>
+        <p>Cada inscripción requiere interacción humana — una llamada, un email, una carga manual. A mayor inversión en publicidad, más leads entran, más trabajo manual hay. El modelo no escala porque el cuello de botella es el proceso, no la demanda.</p>
+      </div>
+    </div>
+    <div class="problem-item">
+      <div class="problem-num">05</div>
+      <div class="problem-content">
+        <h3>Sin datos, sin aprendizaje — las campañas no mejoran solas</h3>
+        <p>Sin señales de conversión reales, los algoritmos de Meta y Google nunca aprenden qué perfil de usuario es el que efectivamente compra. Con el tiempo, el CPA no baja — sube. Las campañas no se vuelven más eficientes porque no tienen información de calidad para aprender.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     04 — LA CAJA NEGRA
+══════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-label">04</div>
+    <h2 class="page-title">La caja negra del<br>email y el teléfono</h2>
+  </div>
+
+  <p>Este es el problema técnico central que hace que las campañas de plataformas educativas sean tan ineficientes. Y es exactamente el problema que nosotros sabemos resolver.</p>
+
+  <div class="blackbox">
+    <p style="color: rgba(245,242,238,0.7); font-size: 14px; margin-bottom: 24px;">El flujo actual de un alumno potencial de e-Learning Resources:</p>
+
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-step-box highlight">Ve el anuncio en Meta</div>
+        <div class="flow-label">Meta registra la impresión</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-step-box">Visita la web</div>
+        <div class="flow-label">Ve el catálogo</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-step-box dead">Llama o envía email</div>
+        <div class="flow-label">Meta pierde el rastro</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-step-box">Asesor carga en Sheet</div>
+        <div class="flow-label">Dato queda aislado</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-step-box">Paga e inicia el curso</div>
+        <div class="flow-label">Meta no lo sabe</div>
+      </div>
+    </div>
+
+    <div class="blackbox-insight">
+      <p>El resultado: <strong>Meta optimiza las campañas para encontrar más personas que visiten la web</strong> — no más personas que se inscriban y paguen. El algoritmo aprende a buscar curiosos en lugar de alumnos. El presupuesto se gasta en la audiencia equivocada y el CPA sube con el tiempo en lugar de bajar.</p>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top: 28px;">
+    <p>La solución no es cambiar el proceso de inscripción de un día para el otro. Es <strong>construir el puente entre lo que pasa en el Sheet y lo que aprende Meta</strong>. Hacer visible lo invisible. Eso es exactamente lo que construimos — en dos etapas.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     05 — ETAPA 1
+══════════════════════════════════════ -->
+<div class="section section-etapa1">
+  <div class="etapa-banner etapa1">Etapa 1 — Arranque inmediato · Lo que podemos hacer hoy</div>
+
+  <div class="section-header">
+    <div class="section-label">05</div>
+    <h2 class="page-title">Lo que podemos<br>hacer hoy</h2>
+  </div>
+
+  <p>Sin esperar a tener la infraestructura completa, hay acciones de alto impacto que podemos ejecutar esta semana usando lo que ya existe: la base de alumnos actuales. Esta etapa es el punto de partida que genera resultados mientras construimos la arquitectura definitiva.</p>
+
+  <div class="solution-flow">
+    <div class="sol-step">
+      <div class="sol-num">1</div>
+      <div class="sol-content">
+        <h4>Cargar la lista de alumnos actuales como Custom Audience</h4>
+        <p>Exportamos el listado de alumnos de cursos digitales del Google Sheet (nombre, email, teléfono) y lo subimos a Meta como Custom Audience. Meta hashea los datos y busca esos perfiles en su base de usuarios. Es el punto de partida de todo.</p>
+      </div>
+      <div class="sol-tag"><span class="sol-badge badge-sheet">Google Sheet</span></div>
+    </div>
+    <div class="sol-step">
+      <div class="sol-num">2</div>
+      <div class="sol-content">
+        <h4>Crear una audiencia Lookalike basada en esa lista</h4>
+        <p>A partir de la Custom Audience de alumnos reales, Meta construye una audiencia Lookalike: personas con el mismo perfil demográfico, comportamiento e intereses que los alumnos que ya compraron. Es la audiencia fría de mayor calidad posible para empezar.</p>
+      </div>
+      <div class="sol-tag"><span class="sol-badge badge-meta">Meta Ads</span></div>
+    </div>
+    <div class="sol-step">
+      <div class="sol-num">3</div>
+      <div class="sol-content">
+        <h4>Lanzar campaña Advantage+ con objetivo de mensajes</h4>
+        <p>Configuramos una campaña Advantage+ con objetivo de mensajes dirigida al público Lookalike. Meta optimiza automáticamente la entrega hacia las personas más propensas a iniciar contacto. El algoritmo hace el trabajo pesado de segmentación.</p>
+      </div>
+      <div class="sol-tag"><span class="sol-badge badge-auto">Advantage+</span></div>
+    </div>
+    <div class="sol-step">
+      <div class="sol-num">4</div>
+      <div class="sol-content">
+        <h4>Anuncio que promocione las 3 categorías más populares</h4>
+        <p>Creamos piezas creativas para las 3 categorías de mayor demanda, con copy que resalta propuesta de valor real: precio, duración, certificación. El interesado puede contactar directamente para inscribirse usando el canal habitual del equipo de ventas.</p>
+      </div>
+      <div class="sol-tag"><span class="sol-badge badge-meta">Creatividades</span></div>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top: 32px;">
+    <p><strong>¿Qué limitación tiene esta etapa?</strong> Meta sigue sin saber quiénes terminan inscribiéndose y pagando. Las campañas optimizan hacia contactos, no hacia compras. Es un arranque inteligente, pero necesitamos la Etapa 2 para que el sistema se vuelva verdaderamente eficiente con el tiempo.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     06 — ETAPA 2
+══════════════════════════════════════ -->
+<div class="section section-etapa2">
+  <div class="etapa-banner etapa2">Etapa 2 — Infraestructura completa · Lo que deberíamos construir</div>
+
+  <div class="section-header">
+    <div class="section-label">06</div>
+    <h2 class="page-title">Lo que deberíamos<br>construir</h2>
+  </div>
+
+  <p>La infraestructura definitiva que cierra el loop entre cada peso invertido en publicidad y cada alumno que efectivamente se inscribe y paga. Con este sistema, Meta recibe señales de conversión reales y optimiza sus campañas hacia los perfiles que más probablemente compruen.</p>
+
+  <div class="solution-flow">
+    <div class="sol-step">
+      <div class="sol-num">1</div>
+      <div class="sol-content">
+        <h4>Landing page con formulario de captura de leads</h4>
+        <p>Una página optimizada para convertir — no solo informar. Con formulario que captura nombre, apellido, email, teléfono, categoría de interés y curso. El Pixel de Meta se activa en el momento que el lead envía el formulario, conectando el anuncio con la persona.</p>
+      </div>
+      <div class="sol-tag"><span class="sol-badge badge-meta">Landing</span></div>
+    </div>
+    <div class="sol-step">
+      <div class="sol-num">2</div>
+      <div class="sol-content">
+        <h4>Google Sheet optimizado como fuente de verdad</h4>
+        <p>El Sheet de inscripciones se estandariza con campos definidos: nombre, apellido, email, teléfono, categoría, nombre del curso y estado (lead / inscripto / pagado). Cada nueva fila representa un evento de conversión esperando ser disparado.</p>
+      </div>
+      <div class="sol-tag"><span class="sol-badge badge-sheet">Google Sheet</span></div>
+    </div>
+    <div class="sol-step">
+      <div class="sol-num">3</div>
+      <div class="sol-content">
+        <h4>Webhook automático vía Make o Google Apps Script</h4>
+        <p>Cuando el equipo de ventas registra una nueva inscripción en el Sheet — o cambia el estado a "pagado" — un webhook se dispara automáticamente. Make o Apps Script capturan ese evento y lo envían al contenedor de sGTM en tiempo real. Sin intervención manual adicional.</p>
+      </div>
+      <div class="sol-tag"><span class="sol-badge badge-make">Make / Apps Script</span></div>
+    </div>
+    <div class="sol-step">
+      <div class="sol-num">4</div>
+      <div class="sol-content">
+        <h4>sGTM recibe, procesa y hashea los datos</h4>
+        <p>El Server-Side Google Tag Manager recibe el payload del webhook. Extrae los datos del alumno (email, teléfono, nombre), los normaliza y los hashea con SHA-256. Los datos nunca viajan en texto plano — la privacidad está garantizada de origen.</p>
+      </div>
+      <div class="sol-tag"><span class="sol-badge badge-sgtm">sGTM</span></div>
+    </div>
+    <div class="sol-step">
+      <div class="sol-num">5</div>
+      <div class="sol-content">
+        <h4>Meta CAPI recibe la conversión offline con valor real</h4>
+        <p>sGTM envía el evento a Meta via Conversions API con action_source: "crm". Meta recibe la señal: "este usuario que vio el anuncio X se inscribió al curso Y y pagó ARS 50.000". El algoritmo aprende qué perfiles son compradores reales — y va a buscar más personas así.</p>
+      </div>
+      <div class="sol-tag"><span class="sol-badge badge-meta">Meta CAPI</span></div>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top: 32px;">
+    <p>Con cada inscripción, Meta aprende mejor quiénes son los alumnos reales de e-Learning Resources. <strong>Las campañas se vuelven más eficientes con el tiempo: el CPA baja y el ROAS sube</strong>. Y el equipo de ventas no cambia nada — solo sigue usando el Google Sheet como siempre.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     07 — STACK TECNOLÓGICO
+══════════════════════════════════════ -->
+<div class="section section-dark">
+  <div class="section-header">
+    <div class="section-label">07</div>
+    <h2 class="page-title">El stack<br>tecnológico</h2>
+  </div>
+
+  <p>Cada herramienta fue elegida por una razón específica. No usamos tecnología por moda — usamos lo que resuelve el problema de la forma más eficiente posible, respetando los procesos que ya tiene el equipo de e-Learning Resources.</p>
+
+  <div class="stack-grid">
+    <div class="stack-item">
+      <div class="stack-name">Google Sheets</div>
+      <div class="stack-role">Fuente de verdad · CRM de inscripciones</div>
+      <p class="stack-desc">El Sheet actual se transforma en el punto de partida de todo el sistema de atribución. No cambia el flujo de trabajo del equipo — solo se optimizan los campos y se agrega un trigger que dispara el webhook cuando se registra una inscripción nueva.</p>
+      <span class="stack-cost">Sin costo adicional · Herramienta existente</span>
+    </div>
+    <div class="stack-item">
+      <div class="stack-name">Make / Google Apps Script</div>
+      <div class="stack-role">Conector · Webhook · Automatización</div>
+      <p class="stack-desc">El puente entre el Google Sheet y el sGTM. Cuando se agrega una fila nueva o cambia el estado de una inscripción, Make o Apps Script capturan ese evento y lo envían al servidor. Sin código complejo, sin mantenimiento permanente. Se configura una vez y corre solo.</p>
+      <span class="stack-cost">Make desde USD 9/mes · Apps Script: sin costo</span>
+    </div>
+    <div class="stack-item">
+      <div class="stack-name">Server-Side GTM</div>
+      <div class="stack-role">Procesamiento · Hasheo · Privacidad</div>
+      <p class="stack-desc">Contenedor de Google Tag Manager server-side hosteado en Stape.io. Recibe los eventos del webhook, extrae y normaliza los datos del alumno, los hashea con SHA-256 (email, teléfono, nombre) y los envía a Meta. Es la capa de seguridad y procesamiento del sistema.</p>
+      <span class="stack-cost">Stape.io desde USD 20/mes</span>
+    </div>
+    <div class="stack-item">
+      <div class="stack-name">Meta Conversions API</div>
+      <div class="stack-role">Atribución offline · Optimización · Aprendizaje</div>
+      <p class="stack-desc">CAPI recibe los eventos de inscripción desde el servidor — no desde el navegador. Los datos hasheados llegan a Meta que los usa para matchear el usuario que vio el anuncio con el alumno que finalmente pagó. action_source: "crm" para conversiones offline. Optimiza por compradores reales.</p>
+      <span class="stack-cost">Sin costo adicional · Incluido en Meta Ads</span>
+    </div>
+    <div class="stack-item">
+      <div class="stack-name">Meta Ads</div>
+      <div class="stack-role">Campañas · Advantage+ · Lookalike</div>
+      <p class="stack-desc">Campañas Advantage+ con objetivo de mensajes o leads, optimizadas por señales CAPI de inscripciones reales. Con el tiempo, el algoritmo aprende el perfil exacto del alumno comprador de e-Learning Resources y optimiza la entrega automáticamente. Cada curso puede tener su propia estrategia.</p>
+      <span class="stack-cost">Pauta a definir · Pagada directamente a Meta</span>
+    </div>
+    <div class="stack-item">
+      <div class="stack-name">Landing Page</div>
+      <div class="stack-role">Captura de leads · Pixel web · Formulario</div>
+      <p class="stack-desc">Página de aterrizaje optimizada para conversión, con formulario que captura los datos clave del lead (nombre, email, teléfono, categoría de interés, curso). El Pixel de Meta se activa al enviar el formulario, dando a Meta una señal web que se complementa con la señal CAPI del Sheet.</p>
+      <span class="stack-cost">Desarrollo único · Setup incluido en el proyecto</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     08 — EL FLUJO COMPLETO
+══════════════════════════════════════ -->
+<div class="section section-medium">
+  <div class="section-header">
+    <div class="section-label">08</div>
+    <h2 class="page-title">El flujo<br>completo</h2>
+  </div>
+
+  <p>Así se ve el recorrido de un alumno desde que ve el anuncio hasta que Meta aprende de esa inscripción. Cada paso del flujo genera una señal que alimenta al algoritmo para que las próximas campañas sean más eficientes.</p>
+
+  <div class="blackbox" style="margin-top: 40px;">
+    <p style="color: rgba(245,242,238,0.7); font-size: 14px; margin-bottom: 24px;">Flujo completo — Etapa 2 activa:</p>
+
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-step-box highlight">Ve el anuncio en Meta</div>
+        <div class="flow-label">Pixel registra el evento</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-step-box">Completa el formulario en la landing</div>
+        <div class="flow-label">Señal web a Meta</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-step-box">Asesor lo inscribe en el Sheet</div>
+        <div class="flow-label">Webhook se dispara</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-step-box highlight">sGTM → Meta CAPI</div>
+        <div class="flow-label">Conversión offline enviada</div>
+      </div>
+    </div>
+
+    <div class="blackbox-insight">
+      <p><strong>Meta ahora sabe</strong>: "El usuario que vio este anuncio, completó este formulario, y se inscribió al curso X con valor ARS 50.000". Con suficientes señales de este tipo, Meta empieza a buscar perfiles similares — y el CPA baja solo.</p>
+    </div>
+  </div>
+
+  <div class="divider" style="margin-top: 40px;"></div>
+
+  <h3 style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 16px; color: var(--white);">Análisis de rentabilidad</h3>
+
+  <p>Con un ticket promedio de ARS 50.000, las matemáticas del sistema son claras.</p>
+
+  <div class="roi-simple" style="margin-top: 32px;">
+    <div>
+      <div class="roi-big">4</div>
+      <div class="roi-label">inscripciones por mes<br>cubren la pauta publicitaria completa</div>
+    </div>
+    <div class="roi-detail">
+      <div class="roi-line">
+        <span>Ticket promedio por curso</span>
+        <span class="amount">ARS 50.000</span>
+      </div>
+      <div class="roi-line">
+        <span>Pauta publicitaria mensual (referencia)</span>
+        <span class="amount">ARS 200.000</span>
+      </div>
+      <div class="roi-line">
+        <span>Inscripciones necesarias para cubrir pauta</span>
+        <span class="amount">4 inscriptos</span>
+      </div>
+      <div class="roi-line">
+        <span>Con 10 inscripciones/mes</span>
+        <span class="amount">ARS 500.000</span>
+      </div>
+      <div class="roi-line">
+        <strong>ROAS con 10 inscripciones</strong>
+        <span class="amount" style="color: #4ade80;">2.5×</span>
+      </div>
+    </div>
+  </div>
+
+  <p style="margin-top: 28px; color: rgba(245,242,238,0.65); font-size: 14px;">Una diplomatura (ARS 50.000 o más) sola ya cubre la pauta de un mes entero. Todo lo que viene arriba de eso es retorno puro sobre la inversión.</p>
+
+  <div class="divider"></div>
+
+  <h3 style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 8px; color: var(--white);">Proyección a 3 meses</h3>
+  <p style="color: rgba(245,242,238,0.65); font-size: 14px; margin-bottom: 0;">Escenarios basados en benchmarks reales de plataformas de educación digital en Argentina.</p>
+
+  <div class="scenarios">
+    <div class="scenario conservador">
+      <div class="scenario-header">
+        <div class="scenario-title">Conservador</div>
+        <div class="scenario-tag">CPA ~ARS 25.000 · Sistema en aprendizaje</div>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-metric"><span>Pauta mensual (3 meses)</span><strong>ARS 600.000</strong></div>
+        <div class="scenario-metric"><span>Inscripciones nuevas/mes</span><strong>8</strong></div>
+        <div class="scenario-metric"><span>Inscripciones en 3 meses</span><strong>24</strong></div>
+        <div class="scenario-metric"><span>Ingresos generados</span><strong>ARS 1.200.000</strong></div>
+        <div class="scenario-metric"><span>Ganancia sobre pauta</span><strong style="color: var(--success)">ARS 600.000</strong></div>
+      </div>
+      <div class="scenario-roas">
+        <div class="roas-num">2.0×</div>
+        <div class="roas-label">ROAS sobre pauta</div>
+      </div>
+    </div>
+
+    <div class="scenario moderado">
+      <div class="scenario-header">
+        <div class="scenario-title">Moderado</div>
+        <div class="scenario-tag">CPA ~ARS 15.000 · CAPI activo</div>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-metric"><span>Pauta mensual (3 meses)</span><strong>ARS 600.000</strong></div>
+        <div class="scenario-metric"><span>Inscripciones nuevas/mes</span><strong>15</strong></div>
+        <div class="scenario-metric"><span>Inscripciones en 3 meses</span><strong>45</strong></div>
+        <div class="scenario-metric"><span>Ingresos generados</span><strong>ARS 2.250.000</strong></div>
+        <div class="scenario-metric"><span>Ganancia sobre pauta</span><strong style="color: var(--success)">ARS 1.650.000</strong></div>
+      </div>
+      <div class="scenario-roas">
+        <div class="roas-num">3.75×</div>
+        <div class="roas-label">ROAS sobre pauta</div>
+      </div>
+    </div>
+
+    <div class="scenario optimista">
+      <div class="scenario-header">
+        <div class="scenario-title">Optimista</div>
+        <div class="scenario-tag">CPA ~ARS 8.000 · Lookalike maduro</div>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-metric"><span>Pauta mensual (3 meses)</span><strong>ARS 600.000</strong></div>
+        <div class="scenario-metric"><span>Inscripciones nuevas/mes</span><strong>25</strong></div>
+        <div class="scenario-metric"><span>Inscripciones en 3 meses</span><strong>75</strong></div>
+        <div class="scenario-metric"><span>Ingresos generados</span><strong>ARS 3.750.000</strong></div>
+        <div class="scenario-metric"><span>Ganancia sobre pauta</span><strong style="color: #4ade80;">ARS 3.150.000</strong></div>
+      </div>
+      <div class="scenario-roas">
+        <div class="roas-num">6.25×</div>
+        <div class="roas-label">ROAS sobre pauta</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top: 28px;">
+    <p><strong>Nota importante:</strong> el escenario optimista no requiere 25 alumnos por mes de forma pareja. Requiere una mezcla donde algunos cursos tienen alta rotación y las diplomaturas — con ticket igual o mayor — escalan el ingreso promedio por conversión. El mix de cursos es el multiplicador natural del negocio.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     09 — LAS CAMPAÑAS
+══════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-label">09</div>
+    <h2 class="page-title">Las<br>campañas</h2>
+  </div>
+
+  <p>No lanzamos una campaña genérica y esperamos que algo pase. Cada tipo de campaña tiene un objetivo preciso, una audiencia definida y un momento en el funnel donde tiene sentido. Así se estructura el sistema de campañas para e-Learning Resources.</p>
+
+  <div class="camp-grid">
+    <div class="camp-item">
+      <div class="camp-header">
+        <div class="camp-icon">🎯</div>
+        <div class="camp-name">Adquisición con Lookalike</div>
+      </div>
+      <div class="camp-body">
+        <p>Campaña principal de adquisición dirigida a una audiencia Lookalike construida a partir de la base de alumnos actuales. Meta busca personas con el perfil exacto de los alumnos que ya compraron. Es la campaña de mayor volumen y el corazón del sistema de crecimiento.</p>
+        <div class="camp-tags">
+          <span class="camp-tag">Advantage+</span>
+          <span class="camp-tag">Custom Audience de alumnos</span>
+          <span class="camp-tag">Lookalike 1–3%</span>
+          <span class="camp-tag">Objetivo: mensajes / leads</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="camp-item">
+      <div class="camp-header">
+        <div class="camp-icon">🔁</div>
+        <div class="camp-name">Retargeting de visitantes</div>
+      </div>
+      <div class="camp-body">
+        <p>Campaña dirigida a personas que visitaron la landing o el sitio pero no completaron el formulario. Suelen ser los leads más calientes — ya mostraron intención. Con un mensaje diferente (urgencia, testimonios, beneficio clave) se convierte una parte significativa de estos visitantes.</p>
+        <div class="camp-tags">
+          <span class="camp-tag">Pixel web</span>
+          <span class="camp-tag">Audiencia: visitantes 7–30 días</span>
+          <span class="camp-tag">Excluyendo leads existentes</span>
+          <span class="camp-tag">Copy de conversión directa</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="camp-item">
+      <div class="camp-header">
+        <div class="camp-icon">📂</div>
+        <div class="camp-name">Campañas por categoría</div>
+      </div>
+      <div class="camp-body">
+        <p>Una vez que el sistema tiene datos suficientes, lanzamos campañas específicas por categoría de curso. Cada categoría tiene un perfil de alumno diferente — y Meta puede optimizar de forma independiente para cada uno. El algoritmo aprende qué mensaje funciona para cada audiencia.</p>
+        <div class="camp-tags">
+          <span class="camp-tag">Una campaña por categoría top</span>
+          <span class="camp-tag">Lookalike por categoría</span>
+          <span class="camp-tag">Creatividades específicas</span>
+          <span class="camp-tag">Etapa 2 activa</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="camp-item">
+      <div class="camp-header">
+        <div class="camp-icon">🏆</div>
+        <div class="camp-name">Upsell a diplomaturas</div>
+      </div>
+      <div class="camp-body">
+        <p>Campaña de upsell dirigida a alumnos que ya completaron un curso y son candidatos naturales a una diplomatura. El costo de adquisición es casi cero — ya confían en la plataforma. Una campaña de retargeting a alumnos existentes puede generar el mejor ROAS de todo el sistema.</p>
+        <div class="camp-tags">
+          <span class="camp-tag">Custom Audience de alumnos</span>
+          <span class="camp-tag">Segmentado por categoría cursada</span>
+          <span class="camp-tag">Bajo presupuesto, alto retorno</span>
+          <span class="camp-tag">Etapa escala</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top: 32px;">
+    <p><strong>La clave de todo el sistema:</strong> mientras más señales de conversión reales recibe Meta a través de CAPI, más preciso se vuelve el targeting de cada campaña. Con tres meses de datos de inscripciones reales, el algoritmo sabe exactamente a quién mostrarle qué curso — sin que nosotros tengamos que adivinarlo.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     10 — PRIMEROS 90 DÍAS
+══════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-label">10</div>
+    <h2 class="page-title">Primeros<br>90 días</h2>
+  </div>
+
+  <p>Un plan claro para que el equipo de e-Learning Resources sepa exactamente qué esperar y cuándo. Sin sorpresas, sin zonas grises. Etapa 1 arranca en la semana 1.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-month">Mes 1<br><span style="font-size:11px; opacity:0.6">Etapa 1<br>Lanzamiento</span></div>
+      <div class="timeline-content">
+        <h4>Arrancamos con lo que ya tienen — sin esperar infraestructura</h4>
+        <div class="timeline-tasks">
+          <span class="task-tag">Export de alumnos del Sheet</span>
+          <span class="task-tag">Custom Audience en Meta</span>
+          <span class="task-tag">Lookalike Audience 1–3%</span>
+          <span class="task-tag">Campaña Advantage+ de mensajes</span>
+          <span class="task-tag">Creatividades top 3 categorías</span>
+          <span class="task-tag">Setup Meta Business Manager</span>
+          <span class="task-tag">Pixel base en el sitio actual</span>
+          <span class="task-tag">Primeras señales de leads</span>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-month">Mes 2<br><span style="font-size:11px; opacity:0.6">Etapa 2<br>Infraestructura</span></div>
+      <div class="timeline-content">
+        <h4>Construimos la infraestructura definitiva mientras las campañas corren</h4>
+        <div class="timeline-tasks">
+          <span class="task-tag">Landing page de captura</span>
+          <span class="task-tag">Optimización del Google Sheet</span>
+          <span class="task-tag">Setup Make / Apps Script</span>
+          <span class="task-tag">Configuración sGTM (Stape.io)</span>
+          <span class="task-tag">Integración Meta CAPI offline</span>
+          <span class="task-tag">Primer test de eventos CAPI</span>
+          <span class="task-tag">Análisis de primeros leads</span>
+          <span class="task-tag">Optimización de audiencias</span>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-month">Mes 3<br><span style="font-size:11px; opacity:0.6">Escala<br>y Optimización</span></div>
+      <div class="timeline-content">
+        <h4>Sistema completo activo — escalamos lo que funciona</h4>
+        <div class="timeline-tasks">
+          <span class="task-tag">CAPI con datos de inscripciones reales</span>
+          <span class="task-tag">Lookalike de compradores (CAPI)</span>
+          <span class="task-tag">Campañas por categoría</span>
+          <span class="task-tag">Retargeting de visitantes</span>
+          <span class="task-tag">Escala de presupuesto por ROAS</span>
+          <span class="task-tag">Campaña de upsell diplomaturas</span>
+          <span class="task-tag">Reporte de 90 días</span>
+          <span class="task-tag">Proyección de crecimiento</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     11 — MÉTRICAS
+══════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-label">11</div>
+    <h2 class="page-title">Métricas que<br>reportamos</h2>
+  </div>
+
+  <p>Cada mes reciben un reporte con los números que importan para el negocio. Sin métricas de vanidad, sin jerga técnica innecesaria. Solo lo que impacta en la facturación real de e-Learning Resources.</p>
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-icon">📋</div>
+      <div class="metric-name">Inscripciones reales</div>
+      <div class="metric-desc">Cuántos alumnos se inscribieron ese mes que tienen trazabilidad desde un anuncio</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">💰</div>
+      <div class="metric-name">CPA real</div>
+      <div class="metric-desc">Costo real por alumno inscripto — no por clic, no por visita, no por lead. Por inscripción.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">📈</div>
+      <div class="metric-name">ROAS real</div>
+      <div class="metric-desc">Retorno real sobre la inversión publicitaria, calculado con ingresos de inscripciones confirmadas</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">🔗</div>
+      <div class="metric-name">Tasa de conversión</div>
+      <div class="metric-desc">De leads en landing a inscriptos confirmados — el indicador más importante del funnel</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">📂</div>
+      <div class="metric-name">Rendimiento por categoría</div>
+      <div class="metric-desc">Qué categorías de cursos generan más inscripciones y a qué CPA — para escalar las ganadoras</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">🎯</div>
+      <div class="metric-name">Calidad de señal CAPI</div>
+      <div class="metric-desc">Event Match Quality Score de Meta — qué tan bien matchean los datos de inscripciones con perfiles reales</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     12 — HOJA DE RUTA FUTURA
+══════════════════════════════════════ -->
+<div class="section section-dark">
+  <div class="section-header">
+    <div class="section-label">12</div>
+    <h2 class="page-title">Hoja de ruta<br>futura</h2>
+  </div>
+
+  <p>Una vez que el sistema base esté funcionando y tengamos datos reales del negocio, el potencial de crecimiento de e-Learning Resources es enorme. Estas son las iniciativas que podemos construir juntos en los próximos 6 a 12 meses.</p>
+
+  <div class="roadmap-grid">
+    <div class="roadmap-item">
+      <div class="roadmap-icon">🔍</div>
+      <div class="roadmap-title">SEO orgánico</div>
+      <div class="roadmap-desc">Posicionamiento en búsquedas educativas de alta intención. Tráfico gratuito de personas que buscan activamente cursos en las categorías del catálogo.</div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-icon">🌐</div>
+      <div class="roadmap-title">Google Ads Search</div>
+      <div class="roadmap-desc">Campañas de búsqueda con keywords específicas por curso y categoría. Captura demanda activa de alta intención que ya está buscando exactamente lo que ofrecen.</div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-icon">📧</div>
+      <div class="roadmap-title">Email marketing automatizado</div>
+      <div class="roadmap-desc">Secuencias de nutrición para leads que no convirtieron, reactivación de alumnos inactivos y upsell hacia diplomaturas. El canal más rentable para la base existente.</div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-icon">⚙️</div>
+      <div class="roadmap-title">Inscripción digital directa</div>
+      <div class="roadmap-desc">Un checkout online que permita inscribirse y pagar sin pasar por el equipo de ventas. El paso natural para escalar sin aumentar el equipo operativo.</div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-icon">🤖</div>
+      <div class="roadmap-title">Automatización de seguimiento</div>
+      <div class="roadmap-desc">Secuencias automáticas que contactan al lead 24hs y 72hs después del formulario, con información del curso de interés y una llamada a la acción clara.</div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-icon">📱</div>
+      <div class="roadmap-title">WhatsApp Business</div>
+      <div class="roadmap-desc">Canal conversacional para consultas de pre-inscripción y seguimiento de leads. Integrado con el Sheet para que todo quede registrado y los eventos fluyan al CAPI.</div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-icon">🎓</div>
+      <div class="roadmap-title">Campañas de diplomaturas</div>
+      <div class="roadmap-desc">Estrategia específica para las 12 diplomaturas con ticket potencialmente mayor. Audiencias premium, mensaje de carrera y certificación. El high ticket del catálogo.</div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-icon">🔄</div>
+      <div class="roadmap-title">Programa de reactivación</div>
+      <div class="roadmap-desc">Campañas segmentadas para alumnos que cursaron hace más de 6 meses. El costo de reactivar un alumno existente es una fracción del costo de adquirir uno nuevo.</div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-icon">📊</div>
+      <div class="roadmap-title">Dashboard de negocio</div>
+      <div class="roadmap-desc">Un dashboard en tiempo real que cruza datos de Meta, el Sheet y la landing para tener una vista única de todo el funnel: desde el anuncio hasta la inscripción pagada.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     13 — EL PRÓXIMO PASO
+══════════════════════════════════════ -->
+<div class="cta-section">
+  <div class="cta-title">
+    Listo para<br><span>arrancar.</span>
+  </div>
+  <div class="cta-sub">
+    La Etapa 1 se puede lanzar esta semana. Solo necesitamos dos cosas para empezar.
+  </div>
+
+  <div class="cta-items">
+    <div class="cta-item">Export del listado de alumnos actuales (email + teléfono)</div>
+    <div class="cta-item">Acceso al Meta Business Manager</div>
+    <div class="cta-item">Las 3 categorías de cursos más populares</div>
+    <div class="cta-item">Una reunión de alineación de 60 minutos</div>
+  </div>
+
+  <div class="cta-contact">
+    <div class="cta-contact-item">
+      <div class="cta-contact-label">Equipo</div>
+      <div class="cta-contact-value">theDynamo</div>
+    </div>
+    <div class="cta-contact-item">
+      <div class="cta-contact-label">Especialidad</div>
+      <div class="cta-contact-value">Growth Marketing & Data Attribution</div>
+    </div>
+    <div class="cta-contact-item">
+      <div class="cta-contact-label">Tiempo para lanzar</div>
+      <div class="cta-contact-value">Etapa 1 en 5 días hábiles</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
