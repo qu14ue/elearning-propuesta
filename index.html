@@ -629,6 +629,7 @@
     border: 1px solid var(--border);
     border-radius: 2px;
     overflow: hidden;
+    background: #ede9e3;
   }
 
   .scenario-header {
@@ -637,9 +638,9 @@
     border-bottom: 1px solid var(--border);
   }
 
-  .scenario.optimista .scenario-header { background: var(--black); }
+  .scenario.optimista .scenario-header { background: #ede9e3; }
   .scenario.optimista .scenario-title { color: var(--accent); }
-  .scenario.optimista .scenario-tag { color: rgba(245,242,238,0.5); }
+  .scenario.optimista .scenario-tag { color: var(--muted); }
 
   .scenario-title {
     font-family: 'Syne', sans-serif;
@@ -670,6 +671,7 @@
 
   .scenario-metric:last-child { border-bottom: none; }
   .scenario-metric strong { color: var(--text); font-weight: 500; }
+  .scenario-metric:last-child strong { font-size: 15px; }
 
   .scenario-roas {
     text-align: center;
@@ -678,7 +680,7 @@
     border-top: 1px solid var(--border);
   }
 
-  .scenario.optimista .scenario-roas { background: rgba(200,169,110,0.15); border-color: rgba(200,169,110,0.3); }
+  .scenario.optimista .scenario-roas { background: #ede9e3; border-color: var(--border); }
 
   .roas-num {
     font-family: 'Syne', sans-serif;
@@ -687,7 +689,7 @@
     color: var(--black);
   }
 
-  .scenario.optimista .roas-num { color: var(--accent); }
+  .scenario.optimista .roas-num { color: var(--black); }
   .roas-label { font-size: 12px; color: var(--muted); }
 
   /* ─── SOLUTION FLOW ─── */
@@ -1825,7 +1827,7 @@
         <div class="scenario-metric"><span>Inscripciones nuevas/mes</span><strong>25</strong></div>
         <div class="scenario-metric"><span>Inscripciones en 3 meses</span><strong>75</strong></div>
         <div class="scenario-metric"><span>Ingresos generados</span><strong>ARS 3.750.000</strong></div>
-        <div class="scenario-metric"><span>Ganancia sobre pauta</span><strong style="color: #4ade80;">ARS 3.150.000</strong></div>
+        <div class="scenario-metric"><span>Ganancia sobre pauta</span><strong style="color: var(--success)">ARS 3.150.000</strong></div>
       </div>
       <div class="scenario-roas">
         <div class="roas-num">6.25×</div>
